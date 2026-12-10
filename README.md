@@ -18,13 +18,24 @@ Horizontally-scalable, highly-available, multi-tenant log aggregation system ins
 | **Source** | [https://github.com/grafana/loki](https://github.com/grafana/loki) |
 | **Website** | [https://grafana.com/oss/loki](https://grafana.com/oss/loki) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` / `pkg` | Installed from the FreeBSD quarterly package repository. | Most users — recommended. |
-| `pkg-latest` | Installed from the FreeBSD latest package repository. | Alternative build. |
+## Configuration
+On first start, if `/config/loki.yaml` does not exist, the container seeds a
+single-binary filesystem configuration storing chunks, TSDB indexes, WAL,
+and rules under `/config/data`, with usage analytics disabled and internal
+gRPC bound to `127.0.0.1:9096`. Edit `/config/loki.yaml` (or point
+`LOKI_CONFIG_FILE` at a custom file) to adjust retention, limits, or object
+storage backends.
+
+The default configuration runs with `auth_enabled: false` (no authentication
+on port `3100`). Keep it on a trusted network or behind an authenticating
+reverse proxy, or enable multi-tenancy auth in `/config/loki.yaml`.
+
+## Companion tools
+The `grafana-loki3` package also ships `logcli`, `lokitool`, and
+`loki-canary` under `/usr/local/bin`.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -110,6 +121,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Loki** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install loki
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -156,22 +175,11 @@ Open `http://<server>:3100` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `3100` | TCP | HTTP API (push, query, /ready, /metrics) |
 
-## Configuration
-On first start, if `/config/loki.yaml` does not exist, the container seeds a
-single-binary filesystem configuration storing chunks, TSDB indexes, WAL,
-and rules under `/config/data`, with usage analytics disabled and internal
-gRPC bound to `127.0.0.1:9096`. Edit `/config/loki.yaml` (or point
-`LOKI_CONFIG_FILE` at a custom file) to adjust retention, limits, or object
-storage backends.
-
-The default configuration runs with `auth_enabled: false` (no authentication
-on port `3100`). Keep it on a trusted network or behind an authenticating
-reverse proxy, or enable multi-tenancy auth in `/config/loki.yaml`.
-
-## Companion tools
-The `grafana-loki3` package also ships `logcli`, `lokitool`, and
-`loki-canary` under `/usr/local/bin`.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` / `pkg` | Installed from the FreeBSD quarterly package repository. | Most users — recommended. |
+| `pkg-latest` | Installed from the FreeBSD latest package repository. | Alternative build. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
