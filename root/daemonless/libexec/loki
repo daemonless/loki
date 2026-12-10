@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start Loki; /init has already dropped to the run user.
+CONFIG="${LOKI_CONFIG_FILE:-/config/loki.yaml}"
+exec /usr/local/bin/loki -config.file="$CONFIG" "$@"

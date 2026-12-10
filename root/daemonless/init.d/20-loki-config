@@ -1,0 +1,36 @@
+#!/bin/sh
+# Seed default Loki configuration and data directories under /config.
+# Runs as root after 10-usermod; chown anything created under /config to bsd:bsd
+# so CIT ownership checks pass.
+set -eu
+
+DEFAULT_CFG="/usr/local/share/loki/loki.yaml.default"
+CONFIG="${LOKI_CONFIG_FILE:-/config/loki.yaml}"
+
+# Only seed default config and local data dirs when using the default path;
+# custom LOKI_CONFIG_FILE setups may point elsewhere or mount /config read-only.
+if [ "$CONFIG" = "/config/loki.yaml" ]; then
+    if [ -L "$CONFIG" ] || { [ -e "$CONFIG" ] && [ ! -f "$CONFIG" ]; }; then
+        echo "[loki] ERROR: $CONFIG must be a regular file, not a symlink or directory" >&2
+        exit 1
+    fi
+    if [ ! -e "$CONFIG" ]; then
+        cp "$DEFAULT_CFG" "$CONFIG"
+        if [ "$(id -u)" = 0 ]; then
+            chown bsd:bsd "$CONFIG"
+        fi
+    fi
+
+    for d in /config/data /config/data/chunks /config/data/rules; do
+        if [ -L "$d" ] || { [ -e "$d" ] && [ ! -d "$d" ]; }; then
+            echo "[loki] ERROR: $d must be a directory, not a symlink or regular file" >&2
+            exit 1
+        fi
+        if [ ! -e "$d" ]; then
+            mkdir -p "$d"
+            if [ "$(id -u)" = 0 ]; then
+                chown bsd:bsd "$d"
+            fi
+        fi
+    done
+fi
