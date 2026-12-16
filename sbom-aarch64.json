@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-14T03:42:08Z",
+  "generated": "2026-12-16T12:23:16Z",
   "image": "loki",
   "tags": {
     "pkg-aarch64": {
-      "app_version": "3.7.2_9",
+      "app_version": "3.7.2_10",
       "arch": "aarch64",
-      "generated": "2026-12-14T03:40:15Z",
+      "generated": "2026-12-16T12:21:01Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -252,7 +252,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -266,7 +266,7 @@
               "AGPLv3"
             ],
             "name": "grafana-loki3",
-            "version": "3.7.2_9"
+            "version": "3.7.2_10"
           },
           {
             "licenses": [
@@ -2171,7 +2171,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.26.12"
           },
           {
             "name": "zombiezen.com/go/sqlite",
@@ -2203,7 +2203,7 @@
     "pkg-latest-aarch64": {
       "app_version": "3.7.2_9",
       "arch": "aarch64",
-      "generated": "2026-12-14T03:40:20Z",
+      "generated": "2026-12-16T12:21:04Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
